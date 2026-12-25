@@ -5,6 +5,11 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// Les avertissements de PHP (fonctions dépréciées…) émis avant le démarrage de Laravel s'écriraient
+// avant le JSON : l'application mobile ne pourrait plus lire la réponse. Ils restent dans les journaux.
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
 // Determine if the application is in maintenance mode...
 if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
     require $maintenance;
