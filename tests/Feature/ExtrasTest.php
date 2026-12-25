@@ -40,7 +40,6 @@ it('garde les sections qui ne sont pas envoyées, sans doublon', function () {
 it('ne mélange pas les comptes', function () {
     $this->withToken($this->token)->putJson('/api/extras', ['data' => ['arabic' => ['xp' => 10]]])->assertOk();
     $other = ApiToken::issueFor(User::factory()->create());
-    $this->app['auth']->forgetGuards();
     $this->withToken($other)->getJson('/api/extras')->assertOk()->assertJsonPath('data', null);
 });
 
