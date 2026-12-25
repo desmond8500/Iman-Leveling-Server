@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ExtrasController;
 use App\Http\Controllers\Api\ProgressController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,7 @@ Route::prefix('auth')->group(function () {
 Route::middleware('auth:api')->group(function () {
     Route::get('progress', [ProgressController::class, 'show']);
     Route::put('progress', [ProgressController::class, 'update']);
+
+    Route::get('extras', [ExtrasController::class, 'show']);
+    Route::put('extras', [ExtrasController::class, 'update']);
 });

@@ -41,4 +41,9 @@ class User extends Authenticatable
     {
         return $this->hasOne(Progress::class);
     }
+
+    public function extra(): HasOne
+    {
+        return $this->hasOne(Extra::class);
+    }
 }
