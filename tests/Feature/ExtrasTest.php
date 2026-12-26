@@ -13,6 +13,10 @@ it('exige une authentification', function () {
     $this->putJson('/api/extras', ['data' => ['names' => ['placed' => [1]]]])->assertUnauthorized();
 });
 
+it('répond 401, et non 500, à un navigateur sans compte', function () {
+    $this->get('/api/extras', ['Accept' => 'text/html'])->assertUnauthorized()->assertJsonStructure(['message']);
+});
+
 it('répond `null` quand rien n\'est encore enregistré', function () {
     $this->withToken($this->token)->getJson('/api/extras')->assertOk()->assertExactJson(['data' => null, 'updated_at' => null]);
 });
